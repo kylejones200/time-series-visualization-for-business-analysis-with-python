@@ -155,7 +155,7 @@ def main() -> None:
     plt.show()
     logger.info(df.head())
     logger.info(f"Data range: {df.index.min()} to {df.index.max()}")
-    df_yearly = df.resample("Y").mean()
+    df_yearly = df.resample("YE").mean()
     plot_the_time_series(df, df_yearly, logger)
     plot_the_time_series_2(df, df_daily, logger)
     plot_original_and_rolling_mean(df, rolling_mean)
