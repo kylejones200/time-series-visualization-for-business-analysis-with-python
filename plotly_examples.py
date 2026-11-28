@@ -1,4 +1,4 @@
-"""Generated from Jupyter notebook: plotly
+"""Generated from Jupyter notebook: plotly_examples
 
 Magics and shell lines are commented out. Run with a normal Python interpreter."""
 
