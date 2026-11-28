@@ -6,6 +6,8 @@ import duckdb
 import matplotlib.pyplot as plt
 import polars as pl
 
+plt.style.use(Path(__file__).resolve().parent.parent / "article.mplstyle")
+
 
 def plot_time_series(
     df: pl.DataFrame, value_col: str, date_col: str, title: str, output_path: Path

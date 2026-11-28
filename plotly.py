@@ -2,6 +2,8 @@
 
 Magics and shell lines are commented out. Run with a normal Python interpreter."""
 
+from pathlib import Path
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -12,6 +14,8 @@ from prophet import Prophet
 from sklearn.preprocessing import StandardScaler
 from statsmodels.tsa.seasonal import seasonal_decompose
 from statsmodels.tsa.stattools import adfuller
+
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
 
 
 def prepare_ml_features(df):

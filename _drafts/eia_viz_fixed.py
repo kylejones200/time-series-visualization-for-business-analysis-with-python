@@ -4,10 +4,10 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import signalplot
+
+plt.style.use(Path(__file__).resolve().parent.parent / "article.mplstyle")
 
 np.random.seed(42)
-signalplot.apply(font_family="serif")
 
 
 @dataclass
@@ -39,7 +39,7 @@ def main(plot: bool = False):
         ax[2].plot(yoy.index, yoy.values, color="tab:orange", label="YoY %")
         ax[2].axhline(0, color="k", lw=0.5)
         ax[2].legend()
-        signalplot.save("eia_viz.png")
+        plt.savefig("eia_viz.png")
 
 
 if __name__ == "__main__":

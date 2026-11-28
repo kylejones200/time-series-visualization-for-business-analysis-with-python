@@ -18,23 +18,34 @@ Medium article: [Time Series Visualization for Business Analysis with Python](ht
 
 ```
 .
-├── README.md           # This file
-├── main.py            # Main entry point
-├── config.yaml        # Configuration file
-├── requirements.txt   # Python dependencies
-├── src/               # Core functions
-│   ├── core.py        # Visualization functions
-│   └── plotting.py    # Tufte-style plotting utilities
-├── tests/             # Unit tests
-├── data/              # Data files
-└── images/            # Generated plots and figures
+├── README.md
+├── article.md                    # The article as published
+├── 2024-12-18_Time-Series-Visualization-for-Business-Analysis-with-Python-5df695543d4a.py  # Article code
+├── visualization.ipynb           # Notebooks (+ .py exports): visualization, plotly,
+├── plotly.ipynb                  #   animation plots, US power outage map
+├── ts_viz_animations/            # Animation classes split from the notebooks
+├── polars_duckdb/                # Polars + DuckDB version (main.py, core.py)
+├── config.yaml                   # Settings for the Polars + DuckDB version
+├── article.mplstyle              # Shared matplotlib style
+├── pyproject.toml / uv.lock / requirements.txt
+└── tests/                        # Smoke tests
 ```
+
+## Quick start
+
+```bash
+uv sync
+uv run python polars_duckdb/main.py --output-dir images
+```
+
+The notebooks run with `uv run --with jupyter jupyter lab`. Plotting code loads `article.mplstyle` for a
+consistent figure style.
 
 ## Configuration
 
-Edit `config.yaml` to customize:
+`config.yaml` sets the inputs for `polars_duckdb/main.py`:
 - Data source or synthetic generation
-- Visualization options (time_series, multiple_series, seasonal_decomposition)
+- Visualization options (time_series, seasonal_decomposition)
 - Seasonal period for decomposition
 - Output settings
 
