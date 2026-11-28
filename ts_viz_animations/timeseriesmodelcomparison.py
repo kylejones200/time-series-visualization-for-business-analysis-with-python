@@ -1,5 +1,7 @@
 """Auto-split from legacy monolithic script."""
 
+from pathlib import Path
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -7,6 +9,8 @@ from matplotlib.animation import FuncAnimation
 from pycaret.time_series import *
 from statsmodels.tsa.arima.model import ARIMA
 from statsmodels.tsa.holtwinters import ExponentialSmoothing
+
+plt.style.use(Path(__file__).resolve().parent.parent / "article.mplstyle")
 
 
 class TimeSeriesModelComparison:

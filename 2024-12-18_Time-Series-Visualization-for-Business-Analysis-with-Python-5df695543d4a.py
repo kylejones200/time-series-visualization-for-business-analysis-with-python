@@ -1,9 +1,12 @@
 import logging
+from pathlib import Path
 
 import matplotlib.pyplot as plt
 import seaborn as sns
 from data_io import read_csv
 from statsmodels.tsa.seasonal import seasonal_decompose
+
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
 
 
 def plot_the_time_series(df, df_yearly, logger) -> None:

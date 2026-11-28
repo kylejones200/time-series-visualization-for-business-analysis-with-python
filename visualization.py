@@ -2,16 +2,41 @@
 
 Magics and shell lines are commented out. Run with a normal Python interpreter."""
 
+from pathlib import Path
+
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
-import plotsmith as ps
 import timesmith as ts
 from statsmodels.tsa.seasonal import seasonal_decompose
 
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
+
+
+def plot_timeseries(data, title, xlabel, ylabel, figsize):
+    """Plot each column of a DataFrame against its index on one axes."""
+    fig, ax = plt.subplots(figsize=figsize)
+    for column in data.columns:
+        ax.plot(data.index, data[column], label=column)
+    ax.set(title=title, xlabel=xlabel, ylabel=ylabel)
+    ax.legend()
+    return fig, ax
+
+
+def plot_heatmap(data, title, xlabel, ylabel, figsize):
+    """Plot a DataFrame as a heatmap with its column and index labels."""
+    fig, ax = plt.subplots(figsize=figsize)
+    image = ax.imshow(data.values, aspect="auto")
+    ax.set_xticks(range(len(data.columns)), data.columns)
+    ax.set_yticks(range(len(data.index)), data.index)
+    fig.colorbar(image, ax=ax)
+    ax.set(title=title, xlabel=xlabel, ylabel=ylabel)
+    return fig, ax
+
 
 def notebook_step_001() -> None:
-    "\nThis dataset provides a simple time series to demonstrate different visualization methods.\nEnhanced with timesmith and plotsmith for streamlined time series operations and visualizations.\n"
+    "\nThis dataset provides a simple time series to demonstrate different visualization methods.\nUses timesmith for the rolling-window feature and matplotlib for the plots.\n"
     np.random.seed(42)
     time = pd.date_range(start="2023-01-01", periods=100, freq="D")
     data = {
@@ -33,7 +58,7 @@ def use_timesmith_s_rollingfeaturizer_to_calculate_m() -> None:
         {"Original Data": df["Value"], "7-Day Moving Average": df["Moving_Avg"]},
         index=df.index,
     )
-    ps.plot_timeseries(
+    plot_timeseries(
         plot_df,
         title="Time Series with Moving Average",
         xlabel="Date",
@@ -42,7 +67,7 @@ def use_timesmith_s_rollingfeaturizer_to_calculate_m() -> None:
     )
 
 
-def use_plotsmith_to_visualize_each_component() -> None:
+def visualize_each_component() -> None:
     decomposed = seasonal_decompose(df["Value"], period=30, model="additive")
     decomp_df = pd.DataFrame(
         {
@@ -53,7 +78,7 @@ def use_plotsmith_to_visualize_each_component() -> None:
         index=df.index,
     )
     for component in ["Trend", "Seasonal", "Residual"]:
-        ps.plot_timeseries(
+        plot_timeseries(
             decomp_df[[component]],
             title=f"{component} Component",
             xlabel="Date",
@@ -69,7 +94,7 @@ def prepare_data_for_heatmap() -> None:
     pivot_table = df_reset.pivot_table(
         values="Value", index="Day_of_Week", columns="Month", aggfunc="mean"
     )
-    ps.plot_heatmap(
+    plot_heatmap(
         pivot_table,
         title="Heatmap of Daily Values",
         xlabel="Month",
@@ -83,7 +108,7 @@ def create_a_second_series() -> None:
     multi_series_df = pd.DataFrame(
         {"Series 1": df["Value"], "Series 2": df["Value_2"]}, index=df.index
     )
-    ps.plot_timeseries(
+    plot_timeseries(
         multi_series_df,
         title="Multiple Time Series Comparison",
         xlabel="Date",
@@ -134,7 +159,7 @@ def time_series_with_range_slider_for_interactive_zo() -> None:
 def main() -> None:
     notebook_step_001()
     use_timesmith_s_rollingfeaturizer_to_calculate_m()
-    use_plotsmith_to_visualize_each_component()
+    visualize_each_component()
     prepare_data_for_heatmap()
     create_a_second_series()
     notebook_step_006()

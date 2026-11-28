@@ -1,9 +1,13 @@
 """Auto-split from legacy monolithic script."""
 
+from pathlib import Path
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from pycaret.time_series import *
+
+plt.style.use(Path(__file__).resolve().parent.parent / "article.mplstyle")
 
 
 def generate_simulated_process_data() -> None:

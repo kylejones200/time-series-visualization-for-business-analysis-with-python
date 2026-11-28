@@ -3,11 +3,14 @@
 Magics and shell lines are commented out. Run with a normal Python interpreter."""
 
 import os
+from pathlib import Path
 
 import geopandas as gpd
 import imageio
 import matplotlib.pyplot as plt
 import pandas as pd
+
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
 
 
 def load_power_outage_dataset() -> None:
