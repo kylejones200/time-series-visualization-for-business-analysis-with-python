@@ -22,7 +22,7 @@ Medium article: [Time Series Visualization for Business Analysis with Python](ht
 ├── article.md                    # The article as published
 ├── 2024-12-18_Time-Series-Visualization-for-Business-Analysis-with-Python-5df695543d4a.py  # Article code
 ├── visualization.ipynb           # Notebooks (+ .py exports): visualization, plotly,
-├── plotly.ipynb                  #   animation plots, US power outage map
+├── plotly_examples.ipynb         #   animation plots, US power outage map
 ├── ts_viz_animations/            # Animation classes split from the notebooks
 ├── polars_duckdb/                # Polars + DuckDB version (main.py, core.py)
 ├── config.yaml                   # Settings for the Polars + DuckDB version
